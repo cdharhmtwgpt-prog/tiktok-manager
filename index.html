@@ -368,6 +368,37 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 20px; font-size: 13px; font-weight: 500; z-index: 200; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
 [hidden] { display: none !important; }
 
+/* Metrics */
+.metrics-box { margin: 4px 0 12px; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; }
+.metrics-box summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.metrics-box[open] summary { margin-bottom: 10px; }
+.metrics-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.metrics-grid .form-group { margin: 0; }
+.metric-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 10px; padding-left: 12px; font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.metric-line b { color: var(--text); font-weight: 600; }
+.metric-line .need { color: var(--warn); font-weight: 600; cursor: pointer; }
+.metric-line a { color: var(--accent); }
+
+/* Stats tab */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 12px; }
+.panel h3 { font-size: 14px; font-weight: 700; margin: 0 0 2px; }
+.panel .sub { font-size: 12px; color: var(--text-3); margin: 0 0 12px; }
+.bar-row { display: grid; grid-template-columns: 120px 1fr 92px; align-items: center; gap: 10px; padding: 5px 0; font-size: 12px; }
+.bar-row .lbl { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.bar-row .lbl i { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.bar-track { height: 12px; display: flex; align-items: center; }
+.bar-fill { height: 10px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.bar-row .val { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar-row .val b { color: var(--text); }
+.bar-row:hover .bar-fill { filter: brightness(1.1); }
+.top-row { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13px; cursor: pointer; }
+.top-row:first-of-type { border-top: none; }
+.top-row .rank { color: var(--text-3); font-weight: 700; font-variant-numeric: tabular-nums; }
+.top-row .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-row .v { font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; text-align: right; }
+.tabs { overflow-x: auto; scrollbar-width: none; }
+.tabs .short { display: none; }
+
 /* Responsive */
 @media(max-width: 640px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
@@ -377,6 +408,12 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
   .tabs button { padding: 7px 10px; font-size: 12px; }
   .form-row, .form-row-3 { grid-template-columns: 1fr; }
   .btn-add { padding: 7px 12px; }
+  .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+  .bar-row { grid-template-columns: 104px 1fr 72px; gap: 8px; font-size: 11px; }
+  .tabs button { padding: 7px 8px; }
+  .nav-inner { gap: 6px; }
+  .tabs .long { display: none; }
+  .tabs .short { display: inline; }
   .btn-add .lbl { display: none; }
   .week-nav { gap: 8px; }
   .week-nav span { min-width: 0; flex: 1; font-size: 14px; text-align: center; }
@@ -402,9 +439,10 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
   <div class="nav-inner">
     <div class="tabs" id="tabs">
       <button class="on" data-tab="today" onclick="switchTab('today')">Hôm nay</button>
-      <button data-tab="week" onclick="switchTab('week')">Lịch tuần</button>
+      <button data-tab="week" onclick="switchTab('week')"><span class="long">Lịch tuần</span><span class="short">Tuần</span></button>
       <button data-tab="all" onclick="switchTab('all')">Tất cả</button>
-      <button data-tab="import" onclick="switchTab('import')">Nhập AI</button>
+      <button data-tab="stats" onclick="switchTab('stats')">Thống kê</button>
+      <button data-tab="import" onclick="switchTab('import')"><span class="long">Nhập AI</span><span class="short">AI</span></button>
     </div>
     <button class="btn-add" onclick="openPostModal()" title="Thêm bài">+<span class="lbl"> Thêm bài</span></button>
   </div>
@@ -414,6 +452,7 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
   <div id="view-today"></div>
   <div id="view-week" hidden></div>
   <div id="view-all" hidden></div>
+  <div id="view-stats" hidden></div>
   <div id="view-import" hidden></div>
 </main>
 
@@ -436,7 +475,7 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
       </div>
       <div class="form-group">
         <label>Trạng thái</label>
-        <select id="f-status">
+        <select id="f-status" onchange="if(this.value==='posted')document.getElementById('f-metrics').open=true">
           <option value="pending">Chưa đăng</option>
           <option value="posted">Đã đăng</option>
         </select>
@@ -452,6 +491,18 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
     <div class="form-group"><label>CTA kết thúc</label><input id="f-cta" placeholder="VD: Save lại để ôn thi!" value="Save lại để ôn thi!"></div>
     <div class="form-group"><label>Hashtags</label><input id="f-hashtags" class="mono" placeholder="#EduTok #ToánTHPT ..." value="#EduTok #LearnOnTikTok #ToánTHPT #ÔnThi2026 #MitAnhToan"></div>
     <div class="form-group"><label>Slide URL</label><input id="f-slideUrl" placeholder="Link Google Drive hoặc URL slide"></div>
+    <details class="metrics-box" id="f-metrics">
+      <summary>Kết quả sau đăng (view, like…)</summary>
+      <div class="form-group"><label>Link video TikTok</label><input id="f-tiktokUrl" placeholder="https://www.tiktok.com/@mit.anh8/video/..." spellcheck="false"></div>
+      <div class="metrics-grid">
+        <div class="form-group"><label>View</label><input id="f-views" inputmode="numeric" placeholder="0"></div>
+        <div class="form-group"><label>Like</label><input id="f-likes" inputmode="numeric" placeholder="0"></div>
+        <div class="form-group"><label>Comment</label><input id="f-comments" inputmode="numeric" placeholder="0"></div>
+        <div class="form-group"><label>Share</label><input id="f-shares" inputmode="numeric" placeholder="0"></div>
+        <div class="form-group"><label>Save</label><input id="f-saves" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:6px">Gõ được dạng 12.5K hoặc 1.2M. Nên nhập sau 48–72 giờ kể từ lúc đăng.</div>
+    </details>
     <div class="modal-footer">
       <button class="btn-danger" id="f-delete" onclick="deleteFromModal()" hidden>Xóa bài</button>
       <button class="btn-secondary" onclick="closePostModal()">Hủy</button>
@@ -507,7 +558,7 @@ const PILLARS = {
 const DAYS_VI = ['CN','T2','T3','T4','T5','T6','T7'];
 const DEFAULT_HASHTAGS = '#EduTok #LearnOnTikTok #ToánTHPT #ÔnThi2026 #MitAnhToan';
 const DEFAULT_CTA = 'Save lại để ôn thi!';
-const FIELDS = ['id','pillar','date','time','title','hook','caption','cta','hashtags','slideUrl','status'];
+const METRICS = ['views','likes','comments','shares','saves'];
 
 let state = {
   posts: [],
@@ -560,9 +611,32 @@ function normalizePost(item) {
     cta: str(item.cta),
     hashtags: str(item.hashtags),
     slideUrl: str(item.slideUrl || item.slide_url),
-    status: item.status === 'posted' ? 'posted' : 'pending'
+    status: item.status === 'posted' ? 'posted' : 'pending',
+    tiktokUrl: str(item.tiktokUrl || item.tiktok_url),
+    views: num(item.views), likes: num(item.likes), comments: num(item.comments),
+    shares: num(item.shares), saves: num(item.saves)
   };
 }
+// "12.5K" → 12500, "1,2M" → 1200000, "1.234" → 1234; rỗng → ''
+function num(v) {
+  if (v === '' || v == null) return '';
+  if (typeof v === 'number') return isFinite(v) ? Math.max(0, Math.round(v)) : '';
+  const s = String(v).trim().toUpperCase().replace(/\s/g, '');
+  const m = s.match(/^(\d+(?:[.,]\d+)?)([KM])$/);
+  if (m) return Math.round(parseFloat(m[1].replace(',', '.')) * (m[2] === 'K' ? 1e3 : 1e6));
+  const d = s.replace(/\D/g, '');
+  return d ? +d : '';
+}
+function hasViews(p) { return p.views !== '' && p.views > 0; }
+function engagement(p) { return METRICS.slice(1).reduce((s, k) => s + (+p[k] || 0), 0); }
+function erOf(p) { return hasViews(p) ? engagement(p) / p.views : null; }
+function fmtNum(n) {
+  if (n === '' || n == null) return '—';
+  if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.', ',').replace(',0', '') + 'M';
+  if (n >= 1e4) return (n / 1e3).toFixed(1).replace('.', ',').replace(',0', '') + 'K';
+  return Math.round(n).toLocaleString('vi-VN');
+}
+function fmtPct(x) { return x == null ? '—' : (x * 100).toFixed(1).replace('.', ',') + '%'; }
 function str(v) { return v == null ? '' : String(v); }
 function normDate(v) {
   if (!v) return '';
@@ -584,7 +658,7 @@ function byDateTime(a, b) { return (a.date + a.time).localeCompare(b.date + b.ti
 function switchTab(tab) {
   state.tab = tab;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  ['today','week','all','import'].forEach(t => {
+  ['today','week','all','stats','import'].forEach(t => {
     document.getElementById('view-' + t).hidden = t !== tab;
   });
   render();
@@ -592,7 +666,7 @@ function switchTab(tab) {
 
 // == Render ==
 function render() {
-  const fn = { today: renderToday, week: renderWeek, all: renderAll, import: renderImport };
+  const fn = { today: renderToday, week: renderWeek, all: renderAll, stats: renderStats, import: renderImport };
   fn[state.tab]();
 }
 
@@ -670,7 +744,18 @@ function postCard(p) {
       ${copyFields}
       <button class="copy-tiktok" data-copy="${esc(fullText)}">📋 Copy toàn bộ cho TikTok</button>
     </div>` : ''}
+    ${p.status === 'posted' ? metricLine(p) : ''}
     ${safeUrl(p.slideUrl) ? `<div style="padding-left:12px;margin-top:8px"><a href="${esc(safeUrl(p.slideUrl))}" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)">🔗 Mở slide</a></div>` : ''}
+  </div>`;
+}
+
+function metricLine(p) {
+  const link = safeUrl(p.tiktokUrl) ? `<a href="${esc(p.tiktokUrl)}" target="_blank" rel="noopener">Mở video</a>` : '';
+  if (!hasViews(p)) return `<div class="metric-line"><span class="need" onclick="editPost('${p.id}', true)">+ Nhập số liệu sau đăng</span>${link}</div>`;
+  return `<div class="metric-line">
+    <span><b>${fmtNum(p.views)}</b> view</span><span><b>${fmtNum(p.likes)}</b> like</span>
+    <span><b>${fmtNum(p.comments)}</b> comment</span><span><b>${fmtNum(p.shares)}</b> share</span>
+    <span><b>${fmtNum(p.saves)}</b> save</span><span>Tương tác <b>${fmtPct(erOf(p))}</b></span>${link}
   </div>`;
 }
 
@@ -771,6 +856,98 @@ function renderAllList() {
     : '<div class="empty"><div class="empty-icon">📋</div><h3>Không có bài phù hợp</h3></div>';
 }
 
+function barRows(items, max) {
+  return items.map(it => `<div class="bar-row" title="${esc(it.tip)}">
+    <div class="lbl"><i style="background:${it.color}"></i>${esc(it.label)}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${max ? Math.max(1, it.value / max * 100) : 0}%;background:${it.color}"></div></div>
+    <div class="val">${it.valHtml}</div>
+  </div>`).join('');
+}
+
+function avg(arr, f) { const v = arr.map(f).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }
+
+function renderStats() {
+  const el = document.getElementById('view-stats');
+  const today = fmtDate(new Date());
+  const posted = state.posts.filter(p => p.status === 'posted');
+  const measured = posted.filter(hasViews);
+  const missing = posted.filter(p => !hasViews(p) && p.date < today).sort(byDateTime).reverse();
+  const totalViews = measured.reduce((s, p) => s + p.views, 0);
+
+  let html = `<div class="stats">
+    <div class="stat"><div class="stat-label">Đã đăng</div><div class="stat-val">${posted.length}</div></div>
+    <div class="stat"><div class="stat-label">Tổng view</div><div class="stat-val">${fmtNum(totalViews)}</div></div>
+    <div class="stat"><div class="stat-label">View TB / bài</div><div class="stat-val">${measured.length ? fmtNum(totalViews / measured.length) : '—'}</div></div>
+    <div class="stat"><div class="stat-label">Tương tác TB</div><div class="stat-val">${fmtPct(avg(measured, erOf))}</div></div>
+  </div>`;
+
+  if (missing.length) {
+    html += `<div class="sec-title warn">Chưa nhập số liệu (${missing.length})</div>
+      <div class="all-table" style="margin-bottom:16px">${missing.slice(0, 10).map(rowHtml).join('')}</div>`;
+  }
+
+  if (!measured.length) {
+    el.innerHTML = html + `<div class="empty"><div class="empty-icon">📊</div><h3>Chưa có số liệu</h3>
+      <p>Khi bài đã đăng, bấm "+ Nhập số liệu sau đăng" trên thẻ bài để nhập view, like… App sẽ so sánh trụ nội dung và giờ đăng.</p></div>`;
+    return;
+  }
+
+  // Theo trụ nội dung: view trung bình
+  const byPillar = Object.keys(PILLARS).map(k => {
+    const ps = measured.filter(p => p.pillar === k);
+    const v = avg(ps, p => p.views);
+    return { label: k, color: PILLARS[k], value: v || 0, n: ps.length, er: avg(ps, erOf) };
+  }).filter(x => x.n).sort((a, b) => b.value - a.value);
+  const maxP = Math.max(...byPillar.map(x => x.value));
+  html += `<div class="panel"><h3>View trung bình theo trụ nội dung</h3>
+    <p class="sub">Chỉ tính bài đã nhập view · số trong ngoặc là số bài</p>
+    ${barRows(byPillar.map(x => ({ ...x, tip: `${x.label}: TB ${fmtNum(x.value)} view, tương tác ${fmtPct(x.er)}, ${x.n} bài`,
+      valHtml: `<b>${fmtNum(x.value)}</b> (${x.n})` })), maxP)}
+  </div>`;
+
+  // Theo trụ: tỉ lệ tương tác
+  const byEr = byPillar.filter(x => x.er != null).sort((a, b) => b.er - a.er);
+  html += `<div class="panel"><h3>Tỉ lệ tương tác theo trụ</h3>
+    <p class="sub">(like + comment + share + save) ÷ view</p>
+    ${barRows(byEr.map(x => ({ label: x.label, color: x.color, value: x.er, tip: `${x.label}: ${fmtPct(x.er)}`, valHtml: `<b>${fmtPct(x.er)}</b>` })), Math.max(...byEr.map(x => x.er)))}
+  </div>`;
+
+  // Theo khung giờ đăng
+  const slots = {};
+  measured.forEach(p => { const h = (p.time || '00:00').slice(0, 2) + 'h'; (slots[h] = slots[h] || []).push(p); });
+  const bySlot = Object.keys(slots).sort().map(h => ({ label: h, n: slots[h].length, value: avg(slots[h], p => p.views) }));
+  const maxS = Math.max(...bySlot.map(x => x.value));
+  html += `<div class="panel"><h3>View trung bình theo giờ đăng</h3>
+    <p class="sub">Nên có ít nhất 3 bài mỗi khung giờ thì mới đáng tin</p>
+    ${barRows(bySlot.map(x => ({ label: x.label, color: 'var(--text-2)', value: x.value,
+      tip: `${x.label}: TB ${fmtNum(x.value)} view, ${x.n} bài`, valHtml: `<b>${fmtNum(x.value)}</b> (${x.n})` })), maxS)}
+  </div>`;
+
+  // Top 5
+  const top = [...measured].sort((a, b) => b.views - a.views).slice(0, 5);
+  html += `<div class="panel"><h3>Top 5 bài nhiều view nhất</h3>
+    ${top.map((p, i) => `<div class="top-row" onclick="editPost('${p.id}', true)">
+      <span class="rank">${i + 1}</span>
+      <span class="t"><span style="color:${pillarColor(p)}">●</span> ${esc(p.title || 'Chưa có tiêu đề')}</span>
+      <span class="v"><b>${fmtNum(p.views)}</b> view · ${fmtPct(erOf(p))}</span>
+    </div>`).join('')}
+  </div>
+  <button class="btn-secondary" onclick="exportCsv()">Tải bảng số liệu (CSV, mở bằng Excel)</button>`;
+  el.innerHTML = html;
+}
+
+function exportCsv() {
+  const cols = ['date','time','pillar','title','status','tiktokUrl', ...METRICS];
+  const q = v => `"${str(v).replace(/"/g, '""')}"`;
+  const rows = [...state.posts].sort(byDateTime).map(p => [...cols.map(c => q(p[c])), q(erOf(p) == null ? '' : (erOf(p) * 100).toFixed(2))].join(','));
+  const csv = '\ufeff' + [...cols, 'engagementPct'].join(',') + '\n' + rows.join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `tiktok-thong-ke-${fmtDate(new Date())}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 function renderImport() {
   const el = document.getElementById('view-import');
   if (el.innerHTML) return; // giữ nội dung đang gõ
@@ -853,6 +1030,9 @@ function openPostModal(data, presetDate) {
   document.getElementById('f-cta').value = data ? data.cta : DEFAULT_CTA;
   document.getElementById('f-hashtags').value = data ? data.hashtags : DEFAULT_HASHTAGS;
   document.getElementById('f-slideUrl').value = data?.slideUrl || '';
+  document.getElementById('f-tiktokUrl').value = data?.tiktokUrl || '';
+  METRICS.forEach(k => { document.getElementById('f-' + k).value = data && data[k] !== '' && data[k] != null ? data[k] : ''; });
+  document.getElementById('f-metrics').open = !!(data && data.status === 'posted');
   document.getElementById('f-delete').hidden = !isEdit;
   m.hidden = false;
   setTimeout(() => document.getElementById('f-title').focus(), 50);
@@ -873,7 +1053,9 @@ function savePost() {
     slideUrl: document.getElementById('f-slideUrl').value.trim(),
     hook: document.getElementById('f-hook').value,
     cta: document.getElementById('f-cta').value,
-    status: document.getElementById('f-status').value
+    status: document.getElementById('f-status').value,
+    tiktokUrl: document.getElementById('f-tiktokUrl').value.trim(),
+    ...Object.fromEntries(METRICS.map(k => [k, document.getElementById('f-' + k).value]))
   });
   upsertLocal(post);
   save();
@@ -888,15 +1070,20 @@ function upsertLocal(post) {
   if (idx >= 0) state.posts[idx] = post; else state.posts.push(post);
 }
 
-function editPost(id) {
+function editPost(id, focusMetrics) {
   const p = state.posts.find(x => x.id === id);
-  if (p) openPostModal(p);
+  if (!p) return;
+  openPostModal(p);
+  if (focusMetrics) {
+    document.getElementById('f-metrics').open = true;
+    setTimeout(() => document.getElementById(p.tiktokUrl ? 'f-views' : 'f-tiktokUrl').focus(), 60);
+  }
 }
 
 function duplicatePost(id) {
   const p = state.posts.find(x => x.id === id);
   if (!p) return;
-  openPostModal({ ...p, id: '', status: 'pending', date: fmtDate(addDays(new Date(p.date), 7)) });
+  openPostModal({ ...p, id: '', status: 'pending', tiktokUrl: '', views: '', likes: '', comments: '', shares: '', saves: '', date: fmtDate(addDays(new Date(p.date), 7)) });
   document.getElementById('postModalTitle').textContent = 'Nhân bản bài (+7 ngày)';
 }
 
@@ -1099,7 +1286,13 @@ async function apiGetAll() {
   const res = await fetch(state.scriptUrl + '?action=getAll', { redirect: 'follow' });
   const data = await res.json();
   if (!Array.isArray(data)) throw new Error(data && data.error ? data.error : 'Phản hồi không phải danh sách');
-  return data.map(normalizePost);
+  // Apps Script bản cũ chưa có cột số liệu → giữ số liệu đang có trên máy, không xóa
+  const local = Object.fromEntries(state.posts.map(p => [p.id, p]));
+  return data.map(raw => {
+    const old = local[raw.id];
+    if (old && !('views' in raw)) ['tiktokUrl', ...METRICS].forEach(k => { raw[k] = old[k]; });
+    return normalizePost(raw);
+  });
 }
 
 async function apiPost(body) {

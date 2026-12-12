@@ -11,7 +11,8 @@
  */
 
 const SHEET_NAME = 'Posts';
-const HEADERS = ['id', 'pillar', 'date', 'time', 'title', 'hook', 'caption', 'cta', 'hashtags', 'slideUrl', 'status'];
+const HEADERS = ['id', 'pillar', 'date', 'time', 'title', 'hook', 'caption', 'cta', 'hashtags', 'slideUrl', 'status',
+  'tiktokUrl', 'views', 'likes', 'comments', 'shares', 'saves'];
 
 function getSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -21,6 +22,10 @@ function getSheet() {
     sh.appendRow(HEADERS);
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+  } else {
+    // Sheet tạo từ bản cũ: bổ sung tên cột mới vào dòng tiêu đề (cột cũ giữ nguyên thứ tự)
+    const cur = sh.getRange(1, 1, 1, HEADERS.length).getValues()[0];
+    if (cur.join() !== HEADERS.join()) sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
   }
   // Để dạng text: tránh Sheet tự đổi "2026-11-09" thành ngày, "19:30" thành giờ, "=..." thành công thức
   sh.getRange(1, 1, sh.getMaxRows(), HEADERS.length).setNumberFormat('@');
