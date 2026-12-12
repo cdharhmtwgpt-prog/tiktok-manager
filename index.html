@@ -1,3 +1,7 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TikTok @mit.anh8</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -344,6 +348,57 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
 .empty h3 { font-size: 15px; font-weight: 600; margin: 0 0 4px; color: var(--text-2); }
 .empty p { font-size: 13px; margin: 0; }
 
+/* Sections, legend, toast */
+.sec-title { font-size: 13px; font-weight: 700; color: var(--text-2); margin: 18px 0 8px; text-transform: uppercase; letter-spacing: .4px; }
+.sec-title.warn { color: var(--warn); margin-top: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-2); margin-bottom: 12px; }
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-item i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.week-post.done { opacity: .55; }
+.week-add { width: 100%; margin-top: 2px; padding: 4px; font-size: 11px; color: var(--text-3); border: 1px dashed var(--border); border-radius: 4px; }
+.week-add:hover { color: var(--accent); border-color: var(--accent); }
+.char-count { font-weight: 400; text-transform: none; letter-spacing: 0; margin-left: 4px; }
+.filter-bar input { flex: 1; min-width: 160px; padding: 6px 10px; border-radius: 6px; font-size: 12px; background: var(--surface); border: 1px solid var(--border); }
+.list-count { font-size: 12px; color: var(--text-3); margin-bottom: 6px; }
+.form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.import-area input { width: 100%; padding: 8px 12px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); font-size: 13px; }
+.btn-danger { padding: 8px 16px; border-radius: var(--radius); font-size: 13px; font-weight: 500; color: var(--accent); margin-right: auto; }
+.btn-danger:hover { background: var(--surface-alt); }
+.backup-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 20px; font-size: 13px; font-weight: 500; z-index: 200; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+[hidden] { display: none !important; }
+
+/* Metrics */
+.metrics-box { margin: 4px 0 12px; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; }
+.metrics-box summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.metrics-box[open] summary { margin-bottom: 10px; }
+.metrics-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.metrics-grid .form-group { margin: 0; }
+.metric-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 10px; padding-left: 12px; font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.metric-line b { color: var(--text); font-weight: 600; }
+.metric-line .need { color: var(--warn); font-weight: 600; cursor: pointer; }
+.metric-line a { color: var(--accent); }
+
+/* Stats tab */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 12px; }
+.panel h3 { font-size: 14px; font-weight: 700; margin: 0 0 2px; }
+.panel .sub { font-size: 12px; color: var(--text-3); margin: 0 0 12px; }
+.bar-row { display: grid; grid-template-columns: 120px 1fr 92px; align-items: center; gap: 10px; padding: 5px 0; font-size: 12px; }
+.bar-row .lbl { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.bar-row .lbl i { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.bar-track { height: 12px; display: flex; align-items: center; }
+.bar-fill { height: 10px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.bar-row .val { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar-row .val b { color: var(--text); }
+.bar-row:hover .bar-fill { filter: brightness(1.1); }
+.top-row { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13px; cursor: pointer; }
+.top-row:first-of-type { border-top: none; }
+.top-row .rank { color: var(--text-3); font-weight: 700; font-variant-numeric: tabular-nums; }
+.top-row .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-row .v { font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; text-align: right; }
+.tabs { overflow-x: auto; scrollbar-width: none; }
+.tabs .short { display: none; }
+
 /* Responsive */
 @media(max-width: 640px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
@@ -351,7 +406,19 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
   .all-row { grid-template-columns: 3px 60px 50px 1fr 60px; }
   .all-row > :nth-child(6) { display: none; }
   .tabs button { padding: 7px 10px; font-size: 12px; }
-  .form-row { grid-template-columns: 1fr; }
+  .form-row, .form-row-3 { grid-template-columns: 1fr; }
+  .btn-add { padding: 7px 12px; }
+  .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+  .bar-row { grid-template-columns: 104px 1fr 72px; gap: 8px; font-size: 11px; }
+  .tabs button { padding: 7px 8px; }
+  .nav-inner { gap: 6px; }
+  .tabs .long { display: none; }
+  .tabs .short { display: inline; }
+  .btn-add .lbl { display: none; }
+  .week-nav { gap: 8px; }
+  .week-nav span { min-width: 0; flex: 1; font-size: 14px; text-align: center; }
+  .week-day { min-height: 0; }
+  .all-row { grid-template-columns: 3px 64px 44px 1fr auto; }
 }
 @media(max-width: 380px) {
   .tabs button { padding: 6px 8px; font-size: 11px; }
@@ -372,11 +439,12 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
   <div class="nav-inner">
     <div class="tabs" id="tabs">
       <button class="on" data-tab="today" onclick="switchTab('today')">Hôm nay</button>
-      <button data-tab="week" onclick="switchTab('week')">Lịch tuần</button>
+      <button data-tab="week" onclick="switchTab('week')"><span class="long">Lịch tuần</span><span class="short">Tuần</span></button>
       <button data-tab="all" onclick="switchTab('all')">Tất cả</button>
-      <button data-tab="import" onclick="switchTab('import')">Nhập AI</button>
+      <button data-tab="stats" onclick="switchTab('stats')">Thống kê</button>
+      <button data-tab="import" onclick="switchTab('import')"><span class="long">Nhập AI</span><span class="short">AI</span></button>
     </div>
-    <button class="btn-add" onclick="openPostModal()">+ Thêm bài</button>
+    <button class="btn-add" onclick="openPostModal()" title="Thêm bài">+<span class="lbl"> Thêm bài</span></button>
   </div>
 </nav>
 
@@ -384,8 +452,11 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
   <div id="view-today"></div>
   <div id="view-week" hidden></div>
   <div id="view-all" hidden></div>
+  <div id="view-stats" hidden></div>
   <div id="view-import" hidden></div>
 </main>
+
+<div id="toast" class="toast" hidden role="status"></div>
 
 <!-- Post Modal -->
 <div id="postModal" class="modal-overlay" hidden onclick="if(event.target===this)closePostModal()">
@@ -404,7 +475,7 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
       </div>
       <div class="form-group">
         <label>Trạng thái</label>
-        <select id="f-status">
+        <select id="f-status" onchange="if(this.value==='posted')document.getElementById('f-metrics').open=true">
           <option value="pending">Chưa đăng</option>
           <option value="posted">Đã đăng</option>
         </select>
@@ -420,7 +491,20 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
     <div class="form-group"><label>CTA kết thúc</label><input id="f-cta" placeholder="VD: Save lại để ôn thi!" value="Save lại để ôn thi!"></div>
     <div class="form-group"><label>Hashtags</label><input id="f-hashtags" class="mono" placeholder="#EduTok #ToánTHPT ..." value="#EduTok #LearnOnTikTok #ToánTHPT #ÔnThi2026 #MitAnhToan"></div>
     <div class="form-group"><label>Slide URL</label><input id="f-slideUrl" placeholder="Link Google Drive hoặc URL slide"></div>
+    <details class="metrics-box" id="f-metrics">
+      <summary>Kết quả sau đăng (view, like…)</summary>
+      <div class="form-group"><label>Link video TikTok</label><input id="f-tiktokUrl" placeholder="https://www.tiktok.com/@mit.anh8/video/..." spellcheck="false"></div>
+      <div class="metrics-grid">
+        <div class="form-group"><label>View</label><input id="f-views" inputmode="numeric" placeholder="0"></div>
+        <div class="form-group"><label>Like</label><input id="f-likes" inputmode="numeric" placeholder="0"></div>
+        <div class="form-group"><label>Comment</label><input id="f-comments" inputmode="numeric" placeholder="0"></div>
+        <div class="form-group"><label>Share</label><input id="f-shares" inputmode="numeric" placeholder="0"></div>
+        <div class="form-group"><label>Save</label><input id="f-saves" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:6px">Gõ được dạng 12.5K hoặc 1.2M. Nên nhập sau 48–72 giờ kể từ lúc đăng.</div>
+    </details>
     <div class="modal-footer">
+      <button class="btn-danger" id="f-delete" onclick="deleteFromModal()" hidden>Xóa bài</button>
       <button class="btn-secondary" onclick="closePostModal()">Hủy</button>
       <button class="btn-primary" onclick="savePost()">Lưu</button>
     </div>
@@ -442,12 +526,21 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
       <ol style="margin:8px 0 0;padding-left:20px;line-height:1.7">
         <li>Mở <a href="https://docs.google.com/spreadsheets/d/1-0ouraOWws5Vew4dXlvaYlb9QS4YtrLfKaZew5tDgS0/edit" target="_blank" rel="noopener" style="color:var(--accent)">Google Sheet</a></li>
         <li>Đổi tên sheet tab đầu tiên thành <b>Posts</b></li>
-        <li>Extensions → Apps Script → dán code từ <code>apps-script.js</code></li>
+        <li>Extensions → Apps Script → dán code từ file <code>apps-script.js</code> trong repo</li>
         <li>Chạy hàm <code>getSheet</code> 1 lần → cấp quyền</li>
         <li>Deploy → New deployment → Web app → Anyone → Deploy</li>
         <li>Copy URL → dán vào ô trên</li>
       </ol>
     </details>
+    <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:12px">
+      <div style="font-size:13px;font-weight:600">Sao lưu dữ liệu</div>
+      <div class="backup-row">
+        <button class="btn-secondary" onclick="pushAllToSheet()">Đẩy toàn bộ lên Sheet</button>
+        <button class="btn-secondary" onclick="exportJson()">Tải file JSON</button>
+        <button class="btn-secondary" onclick="document.getElementById('restoreFile').click()">Khôi phục từ file</button>
+        <input type="file" id="restoreFile" accept=".json,application/json" hidden onchange="importFile(this)">
+      </div>
+    </div>
     <div class="modal-footer" style="margin-top:16px">
       <button class="btn-secondary" onclick="disconnectSheet()">Ngắt kết nối</button>
       <button class="btn-secondary" onclick="closeSettings()">Đóng</button>
@@ -457,12 +550,15 @@ main { max-width: 900px; margin: 0 auto; padding-block: 16px 40px; }
 
 <script>
 const PILLARS = {
-  'Tổng hợp CT': { color: 'var(--p-ct)', bg: '#EFF6FF', bgD: '#172135' },
-  'Giải đề bundle': { color: 'var(--p-gd)', bg: '#FFF7ED', bgD: '#261A0A' },
-  'Mẹo Casio': { color: 'var(--p-casio)', bg: '#ECFDF5', bgD: '#0A261A' },
-  'Myth vs Fact': { color: 'var(--p-myth)', bg: '#F5F3FF', bgD: '#1A1035' }
+  'Tổng hợp CT': 'var(--p-ct)',
+  'Giải đề bundle': 'var(--p-gd)',
+  'Mẹo Casio': 'var(--p-casio)',
+  'Myth vs Fact': 'var(--p-myth)'
 };
 const DAYS_VI = ['CN','T2','T3','T4','T5','T6','T7'];
+const DEFAULT_HASHTAGS = '#EduTok #LearnOnTikTok #ToánTHPT #ÔnThi2026 #MitAnhToan';
+const DEFAULT_CTA = 'Save lại để ôn thi!';
+const METRICS = ['views','likes','comments','shares','saves'];
 
 let state = {
   posts: [],
@@ -470,16 +566,28 @@ let state = {
   weekStart: getMonday(new Date()),
   scriptUrl: '',
   connected: false,
-  lastSync: null
+  lastSync: null,
+  pendingWrites: 0,
+  fPillar: '', fStatus: '', fSearch: ''
 };
 
 function init() {
-  try { state.posts = JSON.parse(localStorage.getItem('tk_posts') || '[]'); } catch(e) {}
+  try { state.posts = JSON.parse(localStorage.getItem('tk_posts') || '[]').map(normalizePost); } catch(e) {}
   try { state.scriptUrl = localStorage.getItem('tk_url') || ''; } catch(e) {}
   if (state.scriptUrl) {
     document.getElementById('s-url').value = state.scriptUrl;
     testConnection(true);
   }
+  // Event delegation cho nút copy (tránh nhét text vào onclick)
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]');
+    if (b) copyText(b, b.dataset.copy);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closePostModal(); closeSettings(); }
+  });
+  // Tự đồng bộ khi quay lại app
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncFromSheet(); });
   render();
 }
 
@@ -487,11 +595,70 @@ function save() {
   try { localStorage.setItem('tk_posts', JSON.stringify(state.posts)); } catch(e) {}
 }
 
+// Chuẩn hóa 1 bài (từ form, AI, Sheet, file backup)
+function normalizePost(item) {
+  item = item || {};
+  let id = String(item.id || '').trim();
+  if (!/^[\w-]+$/.test(id)) id = 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+  return {
+    id,
+    pillar: PILLARS[item.pillar] ? item.pillar : 'Tổng hợp CT',
+    date: normDate(item.date) || fmtDate(new Date()),
+    time: normTime(item.time) || '19:30',
+    title: str(item.title),
+    hook: str(item.hook),
+    caption: str(item.caption),
+    cta: str(item.cta),
+    hashtags: str(item.hashtags),
+    slideUrl: str(item.slideUrl || item.slide_url),
+    status: item.status === 'posted' ? 'posted' : 'pending',
+    tiktokUrl: str(item.tiktokUrl || item.tiktok_url),
+    views: num(item.views), likes: num(item.likes), comments: num(item.comments),
+    shares: num(item.shares), saves: num(item.saves)
+  };
+}
+// "12.5K" → 12500, "1,2M" → 1200000, "1.234" → 1234; rỗng → ''
+function num(v) {
+  if (v === '' || v == null) return '';
+  if (typeof v === 'number') return isFinite(v) ? Math.max(0, Math.round(v)) : '';
+  const s = String(v).trim().toUpperCase().replace(/\s/g, '');
+  const m = s.match(/^(\d+(?:[.,]\d+)?)([KM])$/);
+  if (m) return Math.round(parseFloat(m[1].replace(',', '.')) * (m[2] === 'K' ? 1e3 : 1e6));
+  const d = s.replace(/\D/g, '');
+  return d ? +d : '';
+}
+function hasViews(p) { return p.views !== '' && p.views > 0; }
+function engagement(p) { return METRICS.slice(1).reduce((s, k) => s + (+p[k] || 0), 0); }
+function erOf(p) { return hasViews(p) ? engagement(p) / p.views : null; }
+function fmtNum(n) {
+  if (n === '' || n == null) return '—';
+  if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.', ',').replace(',0', '') + 'M';
+  if (n >= 1e4) return (n / 1e3).toFixed(1).replace('.', ',').replace(',0', '') + 'K';
+  return Math.round(n).toLocaleString('vi-VN');
+}
+function fmtPct(x) { return x == null ? '—' : (x * 100).toFixed(1).replace('.', ',') + '%'; }
+function str(v) { return v == null ? '' : String(v); }
+function normDate(v) {
+  if (!v) return '';
+  const s = String(v);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); // dd/mm/yyyy
+  if (m) return `${m[3]}-${pad(m[2])}-${pad(m[1])}`;
+  const d = new Date(s);
+  return isNaN(d) ? '' : fmtDate(d);
+}
+function normTime(v) {
+  if (!v) return '';
+  const m = String(v).match(/(\d{1,2}):(\d{2})/);
+  return m ? `${pad(m[1])}:${m[2]}` : '';
+}
+function byDateTime(a, b) { return (a.date + a.time).localeCompare(b.date + b.time); }
+
 // == Tabs ==
 function switchTab(tab) {
   state.tab = tab;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  ['today','week','all','import'].forEach(t => {
+  ['today','week','all','stats','import'].forEach(t => {
     document.getElementById('view-' + t).hidden = t !== tab;
   });
   render();
@@ -499,17 +666,20 @@ function switchTab(tab) {
 
 // == Render ==
 function render() {
-  const fn = { today: renderToday, week: renderWeek, all: renderAll, import: renderImport };
+  const fn = { today: renderToday, week: renderWeek, all: renderAll, stats: renderStats, import: renderImport };
   fn[state.tab]();
 }
 
 function renderToday() {
   const el = document.getElementById('view-today');
   const today = fmtDate(new Date());
-  const posts = state.posts.filter(p => p.date === today);
+  const in7 = fmtDate(addDays(new Date(), 7));
+  const posts = state.posts.filter(p => p.date === today).sort(byDateTime);
+  const overdue = state.posts.filter(p => p.date < today && p.status !== 'posted').sort(byDateTime);
+  const upcoming = state.posts.filter(p => p.date > today && p.date <= in7).sort(byDateTime);
   const pending = state.posts.filter(p => p.status !== 'posted').length;
-  const posted = state.posts.filter(p => p.status === 'posted').length;
-  const weekPosts = getWeekPosts().length;
+  const posted = state.posts.length - pending;
+  const weekPosts = getWeekPosts(getMonday(new Date())).length;
 
   let html = `<div class="stats">
     <div class="stat"><div class="stat-label">Tổng bài</div><div class="stat-val">${state.posts.length}</div></div>
@@ -518,19 +688,30 @@ function renderToday() {
     <div class="stat"><div class="stat-label">Tuần này</div><div class="stat-val">${weekPosts}</div></div>
   </div>`;
 
+  if (overdue.length) {
+    html += `<div class="sec-title warn">Quá hạn chưa đăng (${overdue.length})</div>`;
+    html += '<div class="all-table" style="margin-bottom:16px">' + overdue.map(rowHtml).join('') + '</div>';
+  }
+
+  html += `<div class="sec-title">Hôm nay · ${fmtDateVi(new Date())}</div>`;
   if (!posts.length) {
     html += `<div class="empty"><div class="empty-icon">📭</div><h3>Hôm nay chưa có bài</h3>
       <p>Nhấn "+ Thêm bài" hoặc "Nhập AI" để tạo content</p></div>`;
   } else {
     posts.forEach(p => { html += postCard(p); });
   }
+
+  if (upcoming.length) {
+    html += `<div class="sec-title">7 ngày tới (${upcoming.length})</div>`;
+    html += '<div class="all-table">' + upcoming.map(rowHtml).join('') + '</div>';
+  }
   el.innerHTML = html;
 }
 
+function pillarColor(p) { return PILLARS[p.pillar] || 'var(--text-3)'; }
+
 function postCard(p) {
-  const pi = PILLARS[p.pillar] || { color: 'var(--text-3)', bg: 'var(--surface-alt)', bgD: 'var(--surface-alt)' };
-  const isDark = matchMedia('(prefers-color-scheme:dark)').matches;
-  const pBg = isDark ? pi.bgD : pi.bg;
+  const c = pillarColor(p);
   const statusCls = p.status === 'posted' ? 'posted' : 'pending';
   const statusTxt = p.status === 'posted' ? '✓ Đã đăng' : '◷ Chưa đăng';
 
@@ -540,68 +721,102 @@ function postCard(p) {
   if (p.cta) copyFields += copyBlock('CTA', p.cta);
   if (p.hashtags) copyFields += copyBlock('Hashtags', p.hashtags, true);
 
-  const fullText = [p.hook, p.caption, p.cta, '', p.hashtags].filter(Boolean).join('\n\n');
+  const fullText = [p.hook, p.caption, p.cta, p.hashtags].filter(Boolean).join('\n\n');
 
   return `<div class="post-card">
-    <div class="pillar-stripe" style="background:${pi.color}"></div>
+    <div class="pillar-stripe" style="background:${c}"></div>
     <div class="post-head">
       <div>
         <div class="post-meta">
-          <span class="pillar-tag" style="background:${pBg};color:${pi.color}">${esc(p.pillar)}</span>
-          <span class="post-time">${p.time || ''}</span>
+          <span class="pillar-tag" style="background:color-mix(in srgb, ${c} 14%, transparent);color:${c}">${esc(p.pillar)}</span>
+          <span class="post-time">${esc(p.time)}</span>
           <span class="status-badge ${statusCls}" onclick="toggleStatus('${p.id}')">${statusTxt}</span>
         </div>
-        <div class="post-title">${esc(p.title)}</div>
+        <div class="post-title">${esc(p.title || 'Chưa có tiêu đề')}</div>
       </div>
       <div class="post-actions">
+        <button onclick="duplicatePost('${p.id}')" title="Nhân bản">⧉</button>
         <button onclick="editPost('${p.id}')" title="Sửa">✎</button>
         <button onclick="removePost('${p.id}')" title="Xóa">✕</button>
       </div>
     </div>
     ${copyFields ? `<div class="copy-section">
       ${copyFields}
-      ${fullText.trim() ? `<button class="copy-tiktok" onclick="copyText(this, ${attr(fullText)})">📋 Copy toàn bộ cho TikTok</button>` : ''}
+      <button class="copy-tiktok" data-copy="${esc(fullText)}">📋 Copy toàn bộ cho TikTok</button>
     </div>` : ''}
-    ${p.slideUrl ? `<div style="padding-left:12px;margin-top:8px"><a href="${esc(p.slideUrl)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)">🔗 Mở slide</a></div>` : ''}
+    ${p.status === 'posted' ? metricLine(p) : ''}
+    ${safeUrl(p.slideUrl) ? `<div style="padding-left:12px;margin-top:8px"><a href="${esc(safeUrl(p.slideUrl))}" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent)">🔗 Mở slide</a></div>` : ''}
+  </div>`;
+}
+
+function metricLine(p) {
+  const link = safeUrl(p.tiktokUrl) ? `<a href="${esc(p.tiktokUrl)}" target="_blank" rel="noopener">Mở video</a>` : '';
+  if (!hasViews(p)) return `<div class="metric-line"><span class="need" onclick="editPost('${p.id}', true)">+ Nhập số liệu sau đăng</span>${link}</div>`;
+  return `<div class="metric-line">
+    <span><b>${fmtNum(p.views)}</b> view</span><span><b>${fmtNum(p.likes)}</b> like</span>
+    <span><b>${fmtNum(p.comments)}</b> comment</span><span><b>${fmtNum(p.shares)}</b> share</span>
+    <span><b>${fmtNum(p.saves)}</b> save</span><span>Tương tác <b>${fmtPct(erOf(p))}</b></span>${link}
   </div>`;
 }
 
 function copyBlock(label, text, mono = false) {
   return `<div class="copy-block">
-    <div class="copy-block-label">${label}</div>
+    <div class="copy-block-label">${label} <span class="char-count">${[...text].length} ký tự</span></div>
     <div class="copy-block-text${mono ? ' mono' : ''}">${esc(text)}</div>
-    <button class="copy-btn" onclick="copyText(this, ${attr(text)})">📋 Copy</button>
+    <button class="copy-btn" data-copy="${esc(text)}">📋 Copy</button>
+  </div>`;
+}
+
+function rowHtml(p) {
+  const st = p.status === 'posted' ? 'posted' : 'pending';
+  const stTxt = p.status === 'posted' ? '✓ Đã đăng' : '◷ Chưa đăng';
+  return `<div class="all-row" onclick="editPost('${p.id}')">
+    <div class="pillar-bar" style="background:${pillarColor(p)}"></div>
+    <div style="font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums">${fmtShort(p.date)}</div>
+    <div style="font-size:12px;color:var(--text-3)">${esc(p.time)}</div>
+    <div style="font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.title || 'Chưa có tiêu đề')}</div>
+    <span class="status-badge ${st}" onclick="event.stopPropagation();toggleStatus('${p.id}')">${stTxt}</span>
+    <div style="font-size:11px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.pillar)}</div>
   </div>`;
 }
 
 function renderWeek() {
   const el = document.getElementById('view-week');
   const ws = state.weekStart;
-  const we = new Date(ws); we.setDate(we.getDate() + 6);
+  const we = addDays(ws, 6);
   const today = fmtDate(new Date());
+  const wp = getWeekPosts(ws);
+  const done = wp.filter(p => p.status === 'posted').length;
+
+  // Đếm theo trụ nội dung để cân đối
+  const counts = Object.keys(PILLARS).map(k =>
+    `<span class="legend-item"><i style="background:${PILLARS[k]}"></i>${esc(k)}: <b>${wp.filter(p => p.pillar === k).length}</b></span>`
+  ).join('');
 
   let html = `<div class="week-nav">
-    <button onclick="moveWeek(-1)">←</button>
+    <button onclick="moveWeek(-1)" aria-label="Tuần trước">←</button>
     <span>${fmtDateVi(ws)} – ${fmtDateVi(we)}</span>
-    <button onclick="moveWeek(1)">→</button>
-    <button class="btn-today" onclick="goThisWeek()">Hôm nay</button>
-  </div><div class="week-grid">`;
+    <button onclick="moveWeek(1)" aria-label="Tuần sau">→</button>
+    <button class="btn-today" onclick="goThisWeek()">Tuần này</button>
+  </div>
+  <div class="legend">${counts}<span class="legend-item">Đã đăng: <b>${done}/${wp.length}</b></span></div>
+  <div class="week-grid">`;
 
   for (let i = 0; i < 7; i++) {
-    const d = new Date(ws); d.setDate(d.getDate() + i);
+    const d = addDays(ws, i);
     const ds = fmtDate(d);
     const isToday = ds === today;
-    const dayPosts = state.posts.filter(p => p.date === ds);
+    const dayPosts = state.posts.filter(p => p.date === ds).sort(byDateTime);
     html += `<div class="week-day${isToday ? ' today' : ''}">
       <div class="week-day-label${isToday ? ' today' : ''}">${DAYS_VI[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}</div>`;
     dayPosts.forEach(p => {
-      const pi = PILLARS[p.pillar] || { color: 'var(--text-3)' };
-      html += `<div class="week-post" style="border-color:${pi.color};background:${pi.color}11" onclick="editPost('${p.id}')">
-        <div style="font-weight:500">${esc(p.title || 'Untitled')}</div>
-        <div style="color:var(--text-3)">${p.time || ''}</div>
+      const c = pillarColor(p);
+      html += `<div class="week-post${p.status === 'posted' ? ' done' : ''}" style="border-color:${c};background:color-mix(in srgb, ${c} 10%, transparent)" onclick="editPost('${p.id}')">
+        <div style="font-weight:500">${p.status === 'posted' ? '✓ ' : ''}${esc(p.title || 'Chưa có tiêu đề')}</div>
+        <div style="color:var(--text-3)">${esc(p.time)}</div>
       </div>`;
     });
-    html += '</div>';
+    html += `<button class="week-add" onclick="openPostModal(null, '${ds}')">+ Thêm</button></div>`;
   }
   html += '</div>';
   el.innerHTML = html;
@@ -609,49 +824,148 @@ function renderWeek() {
 
 function renderAll() {
   const el = document.getElementById('view-all');
-  let html = `<div class="filter-bar">
-    <select onchange="state._fPillar=this.value;renderAll()">
-      <option value="">Tất cả trụ</option>
-      ${Object.keys(PILLARS).map(p => `<option>${p}</option>`).join('')}
-    </select>
-    <select onchange="state._fStatus=this.value;renderAll()">
-      <option value="">Tất cả trạng thái</option>
-      <option value="pending">Chưa đăng</option>
-      <option value="posted">Đã đăng</option>
-    </select>
+  // Chỉ dựng thanh lọc 1 lần để ô tìm kiếm không mất focus khi gõ
+  if (!el.querySelector('.filter-bar')) {
+    el.innerHTML = `<div class="filter-bar">
+      <input type="search" placeholder="Tìm tiêu đề, caption..." oninput="state.fSearch=this.value;renderAllList()">
+      <select onchange="state.fPillar=this.value;renderAllList()">
+        <option value="">Tất cả trụ</option>
+        ${Object.keys(PILLARS).map(p => `<option>${esc(p)}</option>`).join('')}
+      </select>
+      <select onchange="state.fStatus=this.value;renderAllList()">
+        <option value="">Tất cả trạng thái</option>
+        <option value="pending">Chưa đăng</option>
+        <option value="posted">Đã đăng</option>
+      </select>
+    </div><div id="allList"></div>`;
+  }
+  renderAllList();
+}
+
+function renderAllList() {
+  const el = document.getElementById('allList');
+  if (!el) return;
+  let posts = [...state.posts].sort(byDateTime);
+  if (state.fPillar) posts = posts.filter(p => p.pillar === state.fPillar);
+  if (state.fStatus) posts = posts.filter(p => p.status === state.fStatus);
+  const q = state.fSearch.trim().toLowerCase();
+  if (q) posts = posts.filter(p => [p.title, p.hook, p.caption, p.hashtags].join(' ').toLowerCase().includes(q));
+
+  el.innerHTML = posts.length
+    ? `<div class="list-count">${posts.length} bài</div><div class="all-table">${posts.map(rowHtml).join('')}</div>`
+    : '<div class="empty"><div class="empty-icon">📋</div><h3>Không có bài phù hợp</h3></div>';
+}
+
+function barRows(items, max) {
+  return items.map(it => `<div class="bar-row" title="${esc(it.tip)}">
+    <div class="lbl"><i style="background:${it.color}"></i>${esc(it.label)}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${max ? Math.max(1, it.value / max * 100) : 0}%;background:${it.color}"></div></div>
+    <div class="val">${it.valHtml}</div>
+  </div>`).join('');
+}
+
+function avg(arr, f) { const v = arr.map(f).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }
+
+function renderStats() {
+  const el = document.getElementById('view-stats');
+  const today = fmtDate(new Date());
+  const posted = state.posts.filter(p => p.status === 'posted');
+  const measured = posted.filter(hasViews);
+  const missing = posted.filter(p => !hasViews(p) && p.date < today).sort(byDateTime).reverse();
+  const totalViews = measured.reduce((s, p) => s + p.views, 0);
+
+  let html = `<div class="stats">
+    <div class="stat"><div class="stat-label">Đã đăng</div><div class="stat-val">${posted.length}</div></div>
+    <div class="stat"><div class="stat-label">Tổng view</div><div class="stat-val">${fmtNum(totalViews)}</div></div>
+    <div class="stat"><div class="stat-label">View TB / bài</div><div class="stat-val">${measured.length ? fmtNum(totalViews / measured.length) : '—'}</div></div>
+    <div class="stat"><div class="stat-label">Tương tác TB</div><div class="stat-val">${fmtPct(avg(measured, erOf))}</div></div>
   </div>`;
 
-  let posts = [...state.posts].sort((a,b) => (a.date||'').localeCompare(b.date||''));
-  if (state._fPillar) posts = posts.filter(p => p.pillar === state._fPillar);
-  if (state._fStatus) posts = posts.filter(p => p.status === state._fStatus);
-
-  if (!posts.length) {
-    html += '<div class="empty"><div class="empty-icon">📋</div><h3>Chưa có bài nào</h3></div>';
-  } else {
-    html += '<div class="all-table">';
-    posts.forEach(p => {
-      const pi = PILLARS[p.pillar] || { color: 'var(--text-3)' };
-      const st = p.status === 'posted' ? 'posted' : 'pending';
-      const stTxt = p.status === 'posted' ? '✓ Đã đăng' : '◷ Chưa đăng';
-      html += `<div class="all-row" onclick="editPost('${p.id}')">
-        <div class="pillar-bar" style="background:${pi.color}"></div>
-        <div style="font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums">${p.date || '—'}</div>
-        <div style="font-size:12px;color:var(--text-3)">${p.time || ''}</div>
-        <div style="font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.title || 'Untitled')}</div>
-        <span class="status-badge ${st}" onclick="event.stopPropagation();toggleStatus('${p.id}')">${stTxt}</span>
-        <div style="font-size:11px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.pillar)}</div>
-      </div>`;
-    });
-    html += '</div>';
+  if (missing.length) {
+    html += `<div class="sec-title warn">Chưa nhập số liệu (${missing.length})</div>
+      <div class="all-table" style="margin-bottom:16px">${missing.slice(0, 10).map(rowHtml).join('')}</div>`;
   }
+
+  if (!measured.length) {
+    el.innerHTML = html + `<div class="empty"><div class="empty-icon">📊</div><h3>Chưa có số liệu</h3>
+      <p>Khi bài đã đăng, bấm "+ Nhập số liệu sau đăng" trên thẻ bài để nhập view, like… App sẽ so sánh trụ nội dung và giờ đăng.</p></div>`;
+    return;
+  }
+
+  // Theo trụ nội dung: view trung bình
+  const byPillar = Object.keys(PILLARS).map(k => {
+    const ps = measured.filter(p => p.pillar === k);
+    const v = avg(ps, p => p.views);
+    return { label: k, color: PILLARS[k], value: v || 0, n: ps.length, er: avg(ps, erOf) };
+  }).filter(x => x.n).sort((a, b) => b.value - a.value);
+  const maxP = Math.max(...byPillar.map(x => x.value));
+  html += `<div class="panel"><h3>View trung bình theo trụ nội dung</h3>
+    <p class="sub">Chỉ tính bài đã nhập view · số trong ngoặc là số bài</p>
+    ${barRows(byPillar.map(x => ({ ...x, tip: `${x.label}: TB ${fmtNum(x.value)} view, tương tác ${fmtPct(x.er)}, ${x.n} bài`,
+      valHtml: `<b>${fmtNum(x.value)}</b> (${x.n})` })), maxP)}
+  </div>`;
+
+  // Theo trụ: tỉ lệ tương tác
+  const byEr = byPillar.filter(x => x.er != null).sort((a, b) => b.er - a.er);
+  html += `<div class="panel"><h3>Tỉ lệ tương tác theo trụ</h3>
+    <p class="sub">(like + comment + share + save) ÷ view</p>
+    ${barRows(byEr.map(x => ({ label: x.label, color: x.color, value: x.er, tip: `${x.label}: ${fmtPct(x.er)}`, valHtml: `<b>${fmtPct(x.er)}</b>` })), Math.max(...byEr.map(x => x.er)))}
+  </div>`;
+
+  // Theo khung giờ đăng
+  const slots = {};
+  measured.forEach(p => { const h = (p.time || '00:00').slice(0, 2) + 'h'; (slots[h] = slots[h] || []).push(p); });
+  const bySlot = Object.keys(slots).sort().map(h => ({ label: h, n: slots[h].length, value: avg(slots[h], p => p.views) }));
+  const maxS = Math.max(...bySlot.map(x => x.value));
+  html += `<div class="panel"><h3>View trung bình theo giờ đăng</h3>
+    <p class="sub">Nên có ít nhất 3 bài mỗi khung giờ thì mới đáng tin</p>
+    ${barRows(bySlot.map(x => ({ label: x.label, color: 'var(--text-2)', value: x.value,
+      tip: `${x.label}: TB ${fmtNum(x.value)} view, ${x.n} bài`, valHtml: `<b>${fmtNum(x.value)}</b> (${x.n})` })), maxS)}
+  </div>`;
+
+  // Top 5
+  const top = [...measured].sort((a, b) => b.views - a.views).slice(0, 5);
+  html += `<div class="panel"><h3>Top 5 bài nhiều view nhất</h3>
+    ${top.map((p, i) => `<div class="top-row" onclick="editPost('${p.id}', true)">
+      <span class="rank">${i + 1}</span>
+      <span class="t"><span style="color:${pillarColor(p)}">●</span> ${esc(p.title || 'Chưa có tiêu đề')}</span>
+      <span class="v"><b>${fmtNum(p.views)}</b> view · ${fmtPct(erOf(p))}</span>
+    </div>`).join('')}
+  </div>
+  <button class="btn-secondary" onclick="exportCsv()">Tải bảng số liệu (CSV, mở bằng Excel)</button>`;
   el.innerHTML = html;
+}
+
+function exportCsv() {
+  const cols = ['date','time','pillar','title','status','tiktokUrl', ...METRICS];
+  const q = v => `"${str(v).replace(/"/g, '""')}"`;
+  const rows = [...state.posts].sort(byDateTime).map(p => [...cols.map(c => q(p[c])), q(erOf(p) == null ? '' : (erOf(p) * 100).toFixed(2))].join(','));
+  const csv = '\ufeff' + [...cols, 'engagementPct'].join(',') + '\n' + rows.join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `tiktok-thong-ke-${fmtDate(new Date())}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 function renderImport() {
   const el = document.getElementById('view-import');
-  el.innerHTML = `<div class="import-area">
-    <h3>Nhập nội dung từ AI Agent</h3>
-    <p>Dán JSON array từ AI agent vào đây. Mỗi object là 1 bài đăng.</p>
+  if (el.innerHTML) return; // giữ nội dung đang gõ
+  const nextMon = fmtDate(addDays(getMonday(new Date()), 7));
+  el.innerHTML = `<div class="import-area" style="margin-bottom:16px">
+    <h3>Bước 1 · Tạo prompt cho AI</h3>
+    <p>Chọn thông số, copy prompt rồi dán vào ChatGPT / Claude / Gemini.</p>
+    <div class="form-row-3">
+      <div class="form-group"><label>Bắt đầu từ ngày</label><input type="date" id="g-start" value="${nextMon}"></div>
+      <div class="form-group"><label>Số bài</label><input type="number" id="g-count" value="7" min="1" max="60"></div>
+      <div class="form-group"><label>Giờ đăng</label><input type="time" id="g-time" value="19:30"></div>
+    </div>
+    <div class="form-group"><label>Chủ đề / chương muốn làm (tùy chọn)</label><input id="g-topic" placeholder="VD: Hàm số, Mũ – Logarit, Nguyên hàm"></div>
+    <button class="btn-primary" onclick="copyPrompt(this)">📋 Copy prompt</button>
+  </div>
+  <div class="import-area">
+    <h3>Bước 2 · Dán kết quả JSON</h3>
+    <p>Dán JSON array AI trả về. Bài trùng <code>id</code> sẽ được cập nhật, không nhân đôi.</p>
     <textarea id="importText" placeholder='[{"pillar":"Tổng hợp CT","date":"2026-11-09","time":"19:30","title":"...","caption":"...","hashtags":"...","hook":"...","cta":"..."}]' spellcheck="false"></textarea>
     <div class="import-actions">
       <button class="btn-primary" onclick="importAI()">Nhập</button>
@@ -663,59 +977,127 @@ function renderImport() {
   </div>`;
 }
 
+function buildPrompt() {
+  const start = document.getElementById('g-start').value || fmtDate(new Date());
+  const n = Math.max(1, Math.min(60, +document.getElementById('g-count').value || 7));
+  const time = document.getElementById('g-time').value || '19:30';
+  const topic = document.getElementById('g-topic').value.trim();
+  return `Bạn là người viết content TikTok cho kênh @mit.anh8 — kênh dạy Toán THPT, ôn thi tốt nghiệp 2026.
+
+Hãy lên ${n} bài đăng, mỗi ngày 1 bài, bắt đầu từ ${start}, giờ đăng ${time}.
+Xoay vòng đều 4 trụ nội dung:
+- "Tổng hợp CT": tổng hợp công thức theo chương
+- "Giải đề bundle": giải nhanh cụm câu trong đề thi
+- "Mẹo Casio": mẹo bấm máy tính Casio fx-580VN X
+- "Myth vs Fact": phá ngộ nhận khi làm bài
+${topic ? `Ưu tiên các chủ đề: ${topic}.\n` : ''}
+Yêu cầu mỗi bài:
+- hook: 1 câu mở đầu gây tò mò, dưới 15 từ
+- caption: 2–4 câu, tự nhiên, có giá trị cụ thể
+- cta: lời kêu gọi ngắn (save / follow / comment)
+- hashtags: 4–6 hashtag, luôn có #ToánTHPT #MitAnhToan
+
+CHỈ trả về một JSON array hợp lệ, không giải thích, theo đúng mẫu:
+[
+  {
+    "pillar": "Tổng hợp CT",
+    "date": "YYYY-MM-DD",
+    "time": "${time}",
+    "title": "...",
+    "hook": "...",
+    "caption": "...",
+    "cta": "...",
+    "hashtags": "#EduTok #ToánTHPT #MitAnhToan ...",
+    "slideUrl": ""
+  }
+]`;
+}
+function copyPrompt(btn) { copyText(btn, buildPrompt()); }
+
 // == Actions ==
-function openPostModal(data) {
+function openPostModal(data, presetDate) {
   const m = document.getElementById('postModal');
-  document.getElementById('postModalTitle').textContent = data ? 'Sửa bài' : 'Thêm bài mới';
-  document.getElementById('f-id').value = data?.id || '';
+  const isEdit = data && state.posts.some(p => p.id === data.id);
+  document.getElementById('postModalTitle').textContent = isEdit ? 'Sửa bài' : 'Thêm bài mới';
+  document.getElementById('f-id').value = isEdit ? data.id : '';
   document.getElementById('f-pillar').value = data?.pillar || 'Tổng hợp CT';
   document.getElementById('f-status').value = data?.status || 'pending';
-  document.getElementById('f-date').value = data?.date || fmtDate(new Date());
+  document.getElementById('f-date').value = data?.date || presetDate || fmtDate(new Date());
   document.getElementById('f-time').value = data?.time || '19:30';
   document.getElementById('f-title').value = data?.title || '';
   document.getElementById('f-hook').value = data?.hook || '';
   document.getElementById('f-caption').value = data?.caption || '';
-  document.getElementById('f-cta').value = data?.cta || 'Save lại để ôn thi!';
-  document.getElementById('f-hashtags').value = data?.hashtags || '#EduTok #LearnOnTikTok #ToánTHPT #ÔnThi2026 #MitAnhToan';
+  document.getElementById('f-cta').value = data ? data.cta : DEFAULT_CTA;
+  document.getElementById('f-hashtags').value = data ? data.hashtags : DEFAULT_HASHTAGS;
   document.getElementById('f-slideUrl').value = data?.slideUrl || '';
+  document.getElementById('f-tiktokUrl').value = data?.tiktokUrl || '';
+  METRICS.forEach(k => { document.getElementById('f-' + k).value = data && data[k] !== '' && data[k] != null ? data[k] : ''; });
+  document.getElementById('f-metrics').open = !!(data && data.status === 'posted');
+  document.getElementById('f-delete').hidden = !isEdit;
   m.hidden = false;
+  setTimeout(() => document.getElementById('f-title').focus(), 50);
 }
 function closePostModal() { document.getElementById('postModal').hidden = true; }
 
 function savePost() {
-  const id = document.getElementById('f-id').value || 'p_' + Date.now();
-  const post = {
-    id,
+  const title = document.getElementById('f-title').value.trim();
+  if (!title) { toast('Vui lòng nhập tiêu đề'); document.getElementById('f-title').focus(); return; }
+  const post = normalizePost({
+    id: document.getElementById('f-id').value,
     pillar: document.getElementById('f-pillar').value,
     date: document.getElementById('f-date').value,
     time: document.getElementById('f-time').value,
-    title: document.getElementById('f-title').value,
+    title,
     caption: document.getElementById('f-caption').value,
     hashtags: document.getElementById('f-hashtags').value,
-    slideUrl: document.getElementById('f-slideUrl').value,
+    slideUrl: document.getElementById('f-slideUrl').value.trim(),
     hook: document.getElementById('f-hook').value,
     cta: document.getElementById('f-cta').value,
-    status: document.getElementById('f-status').value
-  };
-  const idx = state.posts.findIndex(p => p.id === id);
-  if (idx >= 0) state.posts[idx] = post; else state.posts.push(post);
+    status: document.getElementById('f-status').value,
+    tiktokUrl: document.getElementById('f-tiktokUrl').value.trim(),
+    ...Object.fromEntries(METRICS.map(k => [k, document.getElementById('f-' + k).value]))
+  });
+  upsertLocal(post);
   save();
   apiUpsert(post);
   closePostModal();
   render();
+  toast('Đã lưu');
 }
 
-function editPost(id) {
+function upsertLocal(post) {
+  const idx = state.posts.findIndex(p => p.id === post.id);
+  if (idx >= 0) state.posts[idx] = post; else state.posts.push(post);
+}
+
+function editPost(id, focusMetrics) {
   const p = state.posts.find(x => x.id === id);
-  if (p) openPostModal(p);
+  if (!p) return;
+  openPostModal(p);
+  if (focusMetrics) {
+    document.getElementById('f-metrics').open = true;
+    setTimeout(() => document.getElementById(p.tiktokUrl ? 'f-views' : 'f-tiktokUrl').focus(), 60);
+  }
+}
+
+function duplicatePost(id) {
+  const p = state.posts.find(x => x.id === id);
+  if (!p) return;
+  openPostModal({ ...p, id: '', status: 'pending', tiktokUrl: '', views: '', likes: '', comments: '', shares: '', saves: '', date: fmtDate(addDays(new Date(p.date), 7)) });
+  document.getElementById('postModalTitle').textContent = 'Nhân bản bài (+7 ngày)';
 }
 
 function removePost(id) {
-  state.posts = state.posts.filter(p => p.id !== id);
+  const p = state.posts.find(x => x.id === id);
+  if (!p || !confirm(`Xóa bài "${p.title || 'Chưa có tiêu đề'}"?`)) return;
+  state.posts = state.posts.filter(x => x.id !== id);
   save();
   apiDelete(id);
+  closePostModal();
   render();
+  toast('Đã xóa');
 }
+function deleteFromModal() { removePost(document.getElementById('f-id').value); }
 
 function toggleStatus(id) {
   const p = state.posts.find(x => x.id === id);
@@ -729,20 +1111,27 @@ function toggleStatus(id) {
 async function copyText(btn, text) {
   try {
     await navigator.clipboard.writeText(text);
-    btn.classList.add('copied');
-    const orig = btn.innerHTML;
-    btn.innerHTML = '✓ Copied';
-    setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = orig; }, 1500);
   } catch(e) {
     const ta = document.createElement('textarea');
     ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
     document.body.appendChild(ta); ta.select();
     document.execCommand('copy');
     document.body.removeChild(ta);
-    btn.classList.add('copied');
-    const orig = btn.innerHTML;
-    btn.innerHTML = '✓ Copied';
-    setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = orig; }, 1500);
+  }
+  if (btn.classList.contains('copied')) return;
+  btn.classList.add('copied');
+  const orig = btn.innerHTML;
+  btn.innerHTML = '✓ Đã copy';
+  setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = orig; }, 1500);
+}
+
+function extractJson(text) {
+  // Chấp nhận cả khi AI bọc trong ```json ... ``` hoặc có lời dẫn
+  const t = text.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+  try { return JSON.parse(t); } catch(e) {
+    const s = t.indexOf('['), e2 = t.lastIndexOf(']');
+    if (s >= 0 && e2 > s) return JSON.parse(t.slice(s, e2 + 1));
+    throw e;
   }
 }
 
@@ -750,31 +1139,20 @@ function importAI() {
   const ta = document.getElementById('importText');
   const msg = document.getElementById('importMsg');
   try {
-    let data = JSON.parse(ta.value.trim());
+    let data = extractJson(ta.value);
     if (!Array.isArray(data)) data = [data];
-    let count = 0;
-    data.forEach(item => {
-      const post = {
-        id: item.id || 'ai_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
-        pillar: item.pillar || 'Tổng hợp CT',
-        date: item.date || fmtDate(new Date()),
-        time: item.time || '19:30',
-        title: item.title || '',
-        caption: item.caption || '',
-        hashtags: item.hashtags || '#EduTok #ToánTHPT',
-        slideUrl: item.slideUrl || item.slide_url || '',
-        hook: item.hook || '',
-        cta: item.cta || '',
-        status: item.status || 'pending'
-      };
-      state.posts.push(post);
-      apiUpsert(post);
-      count++;
+    let added = 0, updated = 0;
+    const posts = data.map(item => {
+      const post = normalizePost({ hashtags: DEFAULT_HASHTAGS, cta: DEFAULT_CTA, ...item });
+      if (state.posts.some(p => p.id === post.id)) updated++; else added++;
+      upsertLocal(post);
+      return post;
     });
     save();
-    msg.innerHTML = `<div class="import-msg ok">✓ Đã nhập ${count} bài thành công!</div>`;
+    apiBulk(posts);
+    msg.innerHTML = `<div class="import-msg ok">✓ Đã nhập ${added} bài mới${updated ? `, cập nhật ${updated} bài` : ''}.</div>`;
     ta.value = '';
-    setTimeout(() => { switchTab('today'); }, 1200);
+    setTimeout(() => { state.weekStart = getMonday(new Date(posts[0].date)); switchTab('week'); }, 1200);
   } catch(e) {
     msg.innerHTML = `<div class="import-msg err">✕ JSON không hợp lệ: ${esc(e.message)}</div>`;
   }
@@ -793,7 +1171,41 @@ function showTemplate() {
     "hashtags": "#EduTok #LearnOnTikTok #ToánTHPT #ÔnThi2026",
     "slideUrl": ""
   }
-]</div>`;
+]
+pillar: Tổng hợp CT | Giải đề bundle | Mẹo Casio | Myth vs Fact</div>`;
+}
+
+// == Sao lưu ==
+function exportJson() {
+  const blob = new Blob([JSON.stringify(state.posts, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `tiktok-posts-${fmtDate(new Date())}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function importFile(input) {
+  const f = input.files[0];
+  if (!f) return;
+  f.text().then(t => {
+    let data = extractJson(t);
+    if (!Array.isArray(data)) throw new Error('File không phải danh sách bài');
+    if (!confirm(`Khôi phục ${data.length} bài từ file? Bài trùng id sẽ bị ghi đè.`)) return;
+    const posts = data.map(normalizePost);
+    posts.forEach(upsertLocal);
+    save();
+    apiBulk(posts);
+    render();
+    toast(`Đã khôi phục ${posts.length} bài`);
+  }).catch(e => toast('Lỗi đọc file: ' + e.message)).finally(() => { input.value = ''; });
+}
+
+async function pushAllToSheet() {
+  if (!state.scriptUrl) { showConnMsg('Chưa nhập URL Apps Script', false); return; }
+  if (!state.posts.length) { showConnMsg('Không có bài nào để đẩy', false); return; }
+  const ok = await apiBulk(state.posts);
+  showConnMsg(ok ? `Đã đẩy ${state.posts.length} bài lên Sheet.` : 'Đẩy lên Sheet thất bại. Kiểm tra lại deploy Apps Script.', ok);
 }
 
 // == Connection ==
@@ -807,27 +1219,31 @@ async function testConnection(silent = false) {
     updateConnUI(false);
     return;
   }
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) {
+    if (!silent) showConnMsg('URL phải bắt đầu bằng https://script.google.com/', false);
+    updateConnUI(false);
+    return;
+  }
   state.scriptUrl = url;
   try { localStorage.setItem('tk_url', url); } catch(e) {}
-  updateConnUI(null); // loading
+  updateConnUI(null);
   try {
-    const res = await fetch(url + '?action=getAll', { redirect: 'follow' });
-    const data = await res.json();
-    if (Array.isArray(data)) {
-      state.connected = true;
-      state.posts = data.length ? data : state.posts;
+    const data = await apiGetAll();
+    state.connected = true;
+    if (data.length) {
+      state.posts = data;
       save();
-      state.lastSync = new Date();
-      updateConnUI(true);
-      if (!silent) showConnMsg(`Kết nối thành công! ${data.length} bài từ Sheet.`, true);
-      render();
-    } else {
-      throw new Error('Response không phải array');
+      if (!silent) showConnMsg(`Kết nối thành công! Đã tải ${data.length} bài từ Sheet.`, true);
+    } else if (!silent) {
+      showConnMsg(`Kết nối thành công. Sheet đang trống${state.posts.length ? ` — bấm "Đẩy toàn bộ lên Sheet" để đưa ${state.posts.length} bài hiện có lên` : ''}.`, true);
     }
+    state.lastSync = new Date();
+    updateConnUI(true);
+    render();
   } catch(e) {
     state.connected = false;
     updateConnUI(false);
-    if (!silent) showConnMsg(`Lỗi: ${e.message}. Kiểm tra lại URL và quyền deploy.`, false);
+    if (!silent) showConnMsg(`Lỗi: ${e.message}. Kiểm tra lại URL và quyền deploy (Anyone).`, false);
   }
 }
 
@@ -837,7 +1253,7 @@ function disconnectSheet() {
   try { localStorage.removeItem('tk_url'); } catch(e) {}
   document.getElementById('s-url').value = '';
   updateConnUI(false);
-  showConnMsg('Đã ngắt kết nối', false);
+  showConnMsg('Đã ngắt kết nối. Dữ liệu vẫn lưu trên máy này.', false);
 }
 
 function updateConnUI(ok) {
@@ -845,6 +1261,7 @@ function updateConnUI(ok) {
   const label = document.getElementById('connLabel');
   dot.className = 'conn-dot' + (ok === true ? ' ok' : ok === false ? ' err' : '');
   label.textContent = ok === true ? 'Đã kết nối' : ok === false ? 'Chưa kết nối' : 'Đang kết nối...';
+  if (ok === true && state.lastSync) dot.parentElement.title = 'Đồng bộ lúc ' + state.lastSync.toLocaleTimeString('vi-VN');
 }
 
 function showConnMsg(text, ok) {
@@ -852,59 +1269,87 @@ function showConnMsg(text, ok) {
 }
 
 async function syncFromSheet() {
-  if (!state.scriptUrl || !state.connected) return;
+  // Không kéo về khi đang có thao tác ghi chưa xong, tránh mất dữ liệu vừa sửa
+  if (!state.scriptUrl || !state.connected || state.pendingWrites > 0) return;
   try {
-    const res = await fetch(state.scriptUrl + '?action=getAll', { redirect: 'follow' });
-    const data = await res.json();
-    if (Array.isArray(data)) {
-      state.posts = data;
-      save();
-      state.lastSync = new Date();
-      render();
-    }
+    const data = await apiGetAll();
+    if (state.pendingWrites > 0) return;
+    state.posts = data;
+    save();
+    state.lastSync = new Date();
+    updateConnUI(true);
+    if (state.tab !== 'import') render();
   } catch(e) {}
 }
 
-async function apiUpsert(post) {
-  if (!state.scriptUrl) return;
-  try {
-    await fetch(state.scriptUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'upsert', data: post }),
-      redirect: 'follow'
-    });
-  } catch(e) {}
+async function apiGetAll() {
+  const res = await fetch(state.scriptUrl + '?action=getAll', { redirect: 'follow' });
+  const data = await res.json();
+  if (!Array.isArray(data)) throw new Error(data && data.error ? data.error : 'Phản hồi không phải danh sách');
+  // Apps Script bản cũ chưa có cột số liệu → giữ số liệu đang có trên máy, không xóa
+  const local = Object.fromEntries(state.posts.map(p => [p.id, p]));
+  return data.map(raw => {
+    const old = local[raw.id];
+    if (old && !('views' in raw)) ['tiktokUrl', ...METRICS].forEach(k => { raw[k] = old[k]; });
+    return normalizePost(raw);
+  });
 }
 
-async function apiDelete(id) {
-  if (!state.scriptUrl) return;
+async function apiPost(body) {
+  if (!state.scriptUrl) return false;
+  state.pendingWrites++;
   try {
-    await fetch(state.scriptUrl, {
+    const res = await fetch(state.scriptUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'delete', id }),
+      body: JSON.stringify(body),
       redirect: 'follow'
     });
-  } catch(e) {}
+    const out = await res.json().catch(() => ({}));
+    if (out.error) throw new Error(out.error);
+    return true;
+  } catch(e) {
+    toast('Chưa lưu được lên Sheet (đã lưu trên máy)');
+    return false;
+  } finally {
+    state.pendingWrites--;
+  }
 }
+function apiUpsert(post) { return apiPost({ action: 'upsert', data: post }); }
+function apiBulk(posts) { return apiPost({ action: 'bulkUpsert', data: posts }); }
+function apiDelete(id) { return apiPost({ action: 'delete', id }); }
 
 // == Week nav ==
-function moveWeek(dir) { state.weekStart.setDate(state.weekStart.getDate() + dir * 7); render(); }
+function moveWeek(dir) { state.weekStart = addDays(state.weekStart, dir * 7); render(); }
 function goThisWeek() { state.weekStart = getMonday(new Date()); render(); }
-function getWeekPosts() {
-  const ws = fmtDate(state.weekStart);
-  const we = new Date(state.weekStart); we.setDate(we.getDate() + 6);
-  const wes = fmtDate(we);
-  return state.posts.filter(p => p.date >= ws && p.date <= wes);
+function getWeekPosts(ws) {
+  const a = fmtDate(ws), b = fmtDate(addDays(ws, 6));
+  return state.posts.filter(p => p.date >= a && p.date <= b);
+}
+
+// == Toast ==
+let toastTimer;
+function toast(text) {
+  const t = document.getElementById('toast');
+  t.textContent = text;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
 }
 
 // == Helpers ==
+function pad(n) { return String(n).padStart(2, '0'); }
+function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
 function getMonday(d) { const dt = new Date(d); const day = dt.getDay(); dt.setDate(dt.getDate() - (day === 0 ? 6 : day - 1)); dt.setHours(0,0,0,0); return dt; }
-function fmtDate(d) { return d.toISOString().slice(0,10); }
+// Theo giờ máy (VN), không dùng UTC
+function fmtDate(d) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
 function fmtDateVi(d) { return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`; }
-function esc(s) { if (!s) return ''; const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-function attr(s) { return JSON.stringify(s).replace(/</g, '\\u003c'); }
+function fmtShort(s) { if (!s) return '—'; const [y,m,d] = s.split('-'); return `${DAYS_VI[new Date(+y, m-1, +d).getDay()]} ${+d}/${+m}`; }
+function esc(s) {
+  return str(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
 
 init();
 </script>
+</html>
